@@ -1,11 +1,21 @@
 from fastapi import FastAPI
-from app.api.meeting import router as meeting_router
 from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.meeting import router as meeting_router
+from app.api.auth import router as auth_router
+from app.database.database import engine
+from app.database.base import Base
+
+from app.models.user import User
+from app.models.project import Project
 
 app = FastAPI(
     title="AI Project Management Agent API",
     version="1.0.0"
 )
+
+# ✅ Create database tables
+Base.metadata.create_all(bind=engine)
 
 app.add_middleware(
     CORSMiddleware,
@@ -16,6 +26,7 @@ app.add_middleware(
 )
 
 app.include_router(meeting_router)
+app.include_router(auth_router)
 
 @app.get("/")
 def root():
