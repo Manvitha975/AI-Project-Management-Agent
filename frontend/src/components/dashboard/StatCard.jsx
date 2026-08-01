@@ -1,27 +1,46 @@
+import { motion } from "framer-motion";
+import { Card } from "../ui/card";
+
 export default function StatCard({
   title,
   value,
-  subtitle,
-  icon,
-  color = "bg-blue-500",
+  icon: Icon,
+  color = "text-blue-600",
 }) {
   return (
-    <div className="bg-white rounded-2xl border shadow-sm p-6 hover:shadow-md transition-shadow">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm text-gray-500">{title}</p>
+    <motion.div
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2 }}
+    >
+      <Card className="p-6 shadow-sm hover:shadow-lg transition-all rounded-2xl">
 
-          <h2 className="text-3xl font-bold mt-2">{value}</h2>
+        <div className="flex items-center justify-between">
 
-          <p className="text-sm text-gray-400 mt-2">{subtitle}</p>
+          <div>
+
+            <p className="text-sm text-slate-500">
+
+              {title}
+
+            </p>
+
+            <h2 className="text-4xl font-bold mt-3">
+
+              {value}
+
+            </h2>
+
+          </div>
+
+          <div className={`${color}`}>
+
+            <Icon size={34} />
+
+          </div>
+
         </div>
 
-        <div
-          className={`w-14 h-14 rounded-xl ${color} flex items-center justify-center text-white`}
-        >
-          {icon}
-        </div>
-      </div>
-    </div>
+      </Card>
+    </motion.div>
   );
 }

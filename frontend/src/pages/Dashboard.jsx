@@ -1,98 +1,122 @@
 import MainLayout from "../layouts/MainLayout";
 
-import ProjectHealth from "../components/dashboard/ProjectHealth";
-import SprintProgress from "../components/dashboard/SprintProgress";
-import MeetingSummary from "../components/dashboard/MeetingSummary";
-import RaidSummary from "../components/dashboard/RaidSummary";
-import ActionItems from "../components/dashboard/ActionItems";
-import UpcomingMeetings from "../components/dashboard/UpcomingMeetings";
-import SprintVelocity from "../components/dashboard/SprintVelocity";
-import TeamStatus from "../components/dashboard/TeamStatus";
-
-import StatCard from "../components/dashboard/StatCard";
+import { useDashboard } from "../hooks/useDashboard";
 
 import {
-    Users,
-    ClipboardCheck,
-    TriangleAlert
+  FolderKanban,
+  Loader,
+  CheckCircle,
+  TriangleAlert,
 } from "lucide-react";
+
+import StatCard from "../components/dashboard/StatCard";
+import ProjectStatusChart from "../components/dashboard/ProjectStatusChart";
+import RecentProjects from "../components/dashboard/RecentProjects";
+import ActivityFeed from "../components/dashboard/ActivityFeed";
+import QuickActions from "../components/dashboard/QuickActions";
 
 export default function Dashboard() {
 
+  const { data, isLoading } = useDashboard();
+
+  if (isLoading)
     return (
-
-        <MainLayout>
-
-            <div className="space-y-8">
-
-                <div>
-
-                    <h1 className="text-4xl font-bold">
-
-                        AI Project Management Agent
-
-                    </h1>
-
-                    <p className="text-gray-500 mt-2">
-
-                        Welcome back, Manvitha 👋
-
-                    </p>
-
-                </div>
-
-                <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-6">
-
-                    <ProjectHealth />
-
-                    <StatCard
-                        title="Active Tasks"
-                        value="128"
-                        subtitle="16 completed today"
-                        icon={<ClipboardCheck />}
-                        color="bg-blue-500"
-                    />
-
-                    <StatCard
-                        title="Team Members"
-                        value="12"
-                        subtitle="10 Active"
-                        icon={<Users />}
-                        color="bg-purple-500"
-                    />
-
-                    <StatCard
-                        title="Open Risks"
-                        value="4"
-                        subtitle="Needs attention"
-                        icon={<TriangleAlert />}
-                        color="bg-red-500"
-                    />
-
-                </div>
-                 
-                <div className="grid lg:grid-cols-3 gap-6">
-                  <div className="lg:col-span-2">
-                     <SprintVelocity />
-                  </div>
-                    <TeamStatus />
-
-                    <SprintProgress />
-
-                    <MeetingSummary />
-
-                    <RaidSummary />
-
-                    <UpcomingMeetings />
-
-                </div>
-
-                <ActionItems />
-
-            </div>
-
-        </MainLayout>
-
+      <MainLayout>
+        Loading...
+      </MainLayout>
     );
+
+  const projects = data?.projects || [];
+
+const planning = projects.filter(
+    p => p.status === "Planning"
+).length;
+
+const progress = projects.filter(
+    p => p.status === "In Progress"
+).length;
+
+const completed = projects.filter(
+    p => p.status === "Completed"
+).length;
+
+  return (
+
+    <MainLayout>
+
+      <div className="space-y-8">
+
+        <div>
+
+          <h1 className="text-3xl font-bold">
+
+            Welcome Back 👋
+
+          </h1>
+
+          <p className="text-slate-500 mt-2">
+
+            AI Project Management Dashboard
+
+          </p>
+
+        </div>
+
+        <div className="grid lg:grid-cols-4 gap-6">
+
+          <StatCard
+            title="Projects"
+            value={data.totalProjects}
+            icon={FolderKanban}
+          />
+
+          <StatCard
+            title="Planning"
+            value={planning}
+            icon={Loader}
+            color="text-yellow-500"
+          />
+
+          <StatCard
+            title="In Progress"
+            value={progress}
+            icon={TriangleAlert}
+            color="text-blue-600"
+          />
+
+          <StatCard
+            title="Completed"
+            value={completed}
+            icon={CheckCircle}
+            color="text-green-600"
+          />
+
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-6">
+
+          <ProjectStatusChart
+            projects={projects}
+          />
+
+          <QuickActions />
+
+        </div>
+
+        <div className="grid lg:grid-cols-2 gap-6">
+
+          <RecentProjects
+            projects={projects}
+          />
+
+          <ActivityFeed />
+
+        </div>
+
+      </div>
+
+    </MainLayout>
+
+  );
 
 }

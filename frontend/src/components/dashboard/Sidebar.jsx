@@ -1,73 +1,127 @@
 import {
   LayoutDashboard,
-  ClipboardList,
+  FolderKanban,
   CalendarDays,
-  AlertTriangle,
+  TriangleAlert,
   FileText,
+  Bot,
   Settings,
+  LogOut,
 } from "lucide-react";
+
 import { NavLink } from "react-router-dom";
 
 const menu = [
+
   {
+    name: "Dashboard",
     icon: LayoutDashboard,
-    label: "Dashboard",
-    path: "/",
+    path: "/dashboard",
   },
+
   {
-    icon: ClipboardList,
-    label: "Sprint",
-    path: "/sprint",
+    name: "Projects",
+    icon: FolderKanban,
+    path: "/projects",
   },
+
   {
+    name: "Meetings",
     icon: CalendarDays,
-    label: "Meetings",
-    path: "/meeting",
+    path: "/meetings",
   },
+
   {
-    icon: AlertTriangle,
-    label: "RAID Log",
+    name: "RAID",
+    icon: TriangleAlert,
     path: "/raid",
   },
+
   {
+    name: "Reports",
     icon: FileText,
-    label: "Reports",
     path: "/reports",
   },
+
   {
+    name: "AI Copilot",
+    icon: Bot,
+    path: "/copilot",
+  },
+
+  {
+    name: "Settings",
     icon: Settings,
-    label: "Settings",
     path: "/settings",
   },
+
 ];
 
 export default function Sidebar() {
+
   return (
-    <aside className="w-64 bg-white shadow-md min-h-screen">
-      <div className="p-6 border-b">
-        <h2 className="text-xl font-bold text-blue-600">
+
+    <aside className="w-72 bg-white border-r flex flex-col">
+
+      <div className="h-20 flex items-center px-8 border-b">
+
+        <h1 className="font-bold text-xl text-blue-600">
+
           AI PM Agent
-        </h2>
+
+        </h1>
+
       </div>
 
-      <nav className="p-4 space-y-2">
-        {menu.map((item) => (
-          <NavLink
-            key={item.label}
-            to={item.path}
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-4 py-3 transition ${
-                isActive
-                  ? "bg-blue-100 text-blue-600 font-semibold"
-                  : "hover:bg-slate-100"
-              }`
-            }
-          >
-            <item.icon size={18} />
-            <span>{item.label}</span>
-          </NavLink>
-        ))}
+      <nav className="flex-1 p-5 space-y-2">
+
+        {menu.map((item) => {
+
+          const Icon = item.icon;
+
+          return (
+
+            <NavLink
+              key={item.name}
+              to={item.path}
+              className={({ isActive }) =>
+                `flex items-center gap-3 rounded-lg px-4 py-3 transition
+                ${
+                  isActive
+                    ? "bg-blue-600 text-white"
+                    : "hover:bg-slate-100"
+                }`
+              }
+            >
+
+              <Icon size={18} />
+
+              {item.name}
+
+            </NavLink>
+
+          );
+
+        })}
+
       </nav>
+
+      <div className="p-5 border-t">
+
+        <button
+          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 hover:bg-red-50"
+        >
+
+          <LogOut size={18} />
+
+          Logout
+
+        </button>
+
+      </div>
+
     </aside>
+
   );
+
 }
