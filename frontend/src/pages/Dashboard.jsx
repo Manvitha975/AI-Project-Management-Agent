@@ -14,59 +14,63 @@ import ProjectStatusChart from "../components/dashboard/ProjectStatusChart";
 import RecentProjects from "../components/dashboard/RecentProjects";
 import ActivityFeed from "../components/dashboard/ActivityFeed";
 import QuickActions from "../components/dashboard/QuickActions";
+import MorningSprint from "../components/dashboard/MorningSprint";
+import AIRecommendation from "../components/dashboard/AIRecommendation";
 
 export default function Dashboard() {
 
   const { data, isLoading } = useDashboard();
 
-  if (isLoading)
+  if (isLoading) {
     return (
       <MainLayout>
-        Loading...
+        <div className="flex justify-center items-center h-[70vh]">
+          Loading...
+        </div>
       </MainLayout>
     );
+  }
 
   const projects = data?.projects || [];
 
-const planning = projects.filter(
-    p => p.status === "Planning"
-).length;
+  const planning = projects.filter(
+    (p) => p.status === "Planning"
+  ).length;
 
-const progress = projects.filter(
-    p => p.status === "In Progress"
-).length;
+  const progress = projects.filter(
+    (p) => p.status === "In Progress"
+  ).length;
 
-const completed = projects.filter(
-    p => p.status === "Completed"
-).length;
+  const completed = projects.filter(
+    (p) => p.status === "Completed"
+  ).length;
 
   return (
-
     <MainLayout>
 
       <div className="space-y-8">
 
+        {/* Header */}
+
         <div>
 
           <h1 className="text-3xl font-bold">
-
             Welcome Back 👋
-
           </h1>
 
           <p className="text-slate-500 mt-2">
-
             AI Project Management Dashboard
-
           </p>
 
         </div>
+
+        {/* KPI Cards */}
 
         <div className="grid lg:grid-cols-4 gap-6">
 
           <StatCard
             title="Projects"
-            value={data.totalProjects}
+            value={data?.totalProjects || 0}
             icon={FolderKanban}
           />
 
@@ -93,6 +97,18 @@ const completed = projects.filter(
 
         </div>
 
+        {/* Morning Sprint + AI Recommendation */}
+
+        <div className="grid lg:grid-cols-2 gap-6">
+
+          <MorningSprint />
+
+          <AIRecommendation />
+
+        </div>
+
+        {/* Charts */}
+
         <div className="grid lg:grid-cols-2 gap-6">
 
           <ProjectStatusChart
@@ -102,6 +118,8 @@ const completed = projects.filter(
           <QuickActions />
 
         </div>
+
+        {/* Recent Projects */}
 
         <div className="grid lg:grid-cols-2 gap-6">
 
@@ -116,7 +134,5 @@ const completed = projects.filter(
       </div>
 
     </MainLayout>
-
   );
-
 }

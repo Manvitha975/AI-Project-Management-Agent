@@ -8,6 +8,7 @@ from app.database.base import Base
 from app.api.projects import router as project_router
 from app.models.user import User
 from app.models.project import Project
+from app.models.meeting import Meeting
 from app.api.dashboard import router as dashboard_router
 app = FastAPI(
     title="AI Project Management Agent API",

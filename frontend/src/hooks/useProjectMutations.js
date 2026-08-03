@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
 import {
   createProject,
@@ -7,61 +8,59 @@ import {
 } from "../services/projectService";
 
 export function useCreateProject() {
+  const queryClient = useQueryClient();
 
-    const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: createProject,
 
-    return useMutation({
+    onSuccess: () => {
+      toast.success("Project created");
+      queryClient.invalidateQueries({
+        queryKey: ["projects"],
+      });
+    },
 
-        mutationFn:createProject,
-
-        onSuccess:()=>{
-
-            queryClient.invalidateQueries({
-                queryKey:["projects"]
-            });
-
-        }
-
-    });
-
+    onError: () => {
+      toast.error("Unable to create project");
+    },
+  });
 }
 
-export function useUpdateProject(){
+export function useUpdateProject() {
+  const queryClient = useQueryClient();
 
-    const queryClient=useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, project }) =>
+      updateProject(id, project),
 
-    return useMutation({
+    onSuccess: () => {
+      toast.success("Project updated");
+      queryClient.invalidateQueries({
+        queryKey: ["projects"],
+      });
+    },
 
-        mutationFn:({id,data})=>updateProject(id,data),
-
-        onSuccess:()=>{
-
-            queryClient.invalidateQueries({
-                queryKey:["projects"]
-            });
-
-        }
-
-    });
-
+    onError: () => {
+      toast.error("Unable to update project");
+    },
+  });
 }
 
-export function useDeleteProject(){
+export function useDeleteProject() {
+  const queryClient = useQueryClient();
 
-    const queryClient=useQueryClient();
+  return useMutation({
+    mutationFn: deleteProject,
 
-    return useMutation({
+    onSuccess: () => {
+      toast.success("Project deleted");
+      queryClient.invalidateQueries({
+        queryKey: ["projects"],
+      });
+    },
 
-        mutationFn:deleteProject,
-
-        onSuccess:()=>{
-
-            queryClient.invalidateQueries({
-                queryKey:["projects"]
-            });
-
-        }
-
-    });
-
+    onError: () => {
+      toast.error("Unable to delete project");
+    },
+  });
 }

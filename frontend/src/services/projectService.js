@@ -1,7 +1,10 @@
 import api from "./api";
 
-export async function getProjects() {
-  const { data } = await api.get("/projects/");
+export async function getProjects(filters = {}) {
+  const { data } = await api.get("/projects/", {
+    params: filters,
+  });
+
   return data;
 }
 
@@ -16,6 +19,5 @@ export async function updateProject(id, project) {
 }
 
 export async function deleteProject(id) {
-  const { data } = await api.delete(`/projects/${id}`);
-  return data;
+  await api.delete(`/projects/${id}`);
 }
