@@ -10,6 +10,15 @@ from app.models.user import User
 from app.models.project import Project
 from app.models.meeting import Meeting
 from app.api.dashboard import router as dashboard_router
+from app.models.raid import Raid
+from app.api.copilot import router as copilot_router
+from app.models.action_item import ActionItem
+from app.api.action_items import router as action_router
+from app.api.raid import router as raid_router
+from app.api.ai import router as ai_router
+from app.api.reports import router as reports_router
+from app.api.search import router as search_router
+
 app = FastAPI(
     title="AI Project Management Agent API",
     version="1.0.0"
@@ -35,6 +44,12 @@ app.include_router(meeting_router)
 app.include_router(auth_router)
 app.include_router(project_router)
 app.include_router(dashboard_router)
+app.include_router(copilot_router)
+app.include_router(action_router)
+app.include_router(raid_router)
+app.include_router(ai_router)
+app.include_router(reports_router)
+app.include_router(search_router)
 
 @app.get("/")
 def root():

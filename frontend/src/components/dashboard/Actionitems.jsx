@@ -1,56 +1,71 @@
 export default function ActionItems() {
-  return (
-    <div className="bg-white rounded-2xl shadow-sm border p-6">
 
-      <h2 className="font-semibold mb-4">
-        Action Items
+  const actions = [
+    {
+      owner: "Alice",
+      task: "Complete Backend API",
+      due: "Today",
+      status: "Pending",
+    },
+    {
+      owner: "Bob",
+      task: "Dashboard UI",
+      due: "Today",
+      status: "Completed",
+    },
+    {
+      owner: "Charlie",
+      task: "Meeting Summary",
+      due: "Tomorrow",
+      status: "In Progress",
+    },
+  ];
+
+  return (
+    <div className="bg-white rounded-xl shadow p-6">
+
+      <h2 className="text-xl font-bold mb-4">
+        ✅ Action Items
       </h2>
 
-      <table className="w-full">
+      <div className="space-y-4">
 
-        <thead>
+        {actions.map((item, index) => (
 
-          <tr className="text-left text-gray-500">
+          <div
+            key={index}
+            className="border rounded-lg p-3 flex justify-between items-center"
+          >
 
-            <th>Task</th>
+            <div>
 
-            <th>Owner</th>
+              <h3 className="font-semibold">
+                {item.task}
+              </h3>
 
-            <th>Status</th>
+              <p className="text-sm text-gray-500">
+                {item.owner}
+              </p>
 
-          </tr>
+            </div>
 
-        </thead>
+            <div className="text-right">
 
-        <tbody>
+              <div className="font-semibold">
+                {item.status}
+              </div>
 
-          <tr>
+              <div className="text-sm text-gray-500">
+                {item.due}
+              </div>
 
-            <td>Backend API</td>
+            </div>
 
-            <td>John</td>
+          </div>
 
-            <td className="text-green-600">
-              Done
-            </td>
+        ))}
 
-          </tr>
-
-          <tr>
-
-            <td>Dashboard</td>
-
-            <td>Alice</td>
-
-            <td className="text-orange-500">
-              In Progress
-            </td>
-
-          </tr>
-
-        </tbody>
-
-      </table>
+      </div>
 
     </div>
   );

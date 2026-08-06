@@ -13,6 +13,9 @@ import Reports from "./pages/Reports";
 import Settings from "./pages/Settings";
 import Copilot from "./pages/Copilot";
 import ProtectedRoute from "./components/ProtectedRoute";
+import MeetingIntelligence from "./pages/MeetingIntelligence";
+import ActionTracker from "./pages/ActionTracker";
+
 
 function App() {
   return (
@@ -50,6 +53,14 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/actions"
+          element={
+            <ProtectedRoute>
+              <ActionTracker />
+            </ProtectedRoute>
+          }
+        />
 
         <Route
           path="/raid"
@@ -82,6 +93,14 @@ function App() {
           element={
             <ProtectedRoute>
               <Copilot />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/meeting-intelligence"
+          element={
+            <ProtectedRoute>
+              <MeetingIntelligence />
             </ProtectedRoute>
           }
         />

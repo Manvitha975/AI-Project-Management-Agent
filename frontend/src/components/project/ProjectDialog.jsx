@@ -24,19 +24,16 @@ export default function ProjectDialog() {
 
   function onSubmit(data) {
 
-    createProject.mutate(
-      {
-        ...data,
-        status: "Planning",
+  createProject.mutate(
+    data,
+    {
+      onSuccess: () => {
+        reset();
+        setOpen(false);
       },
-      {
-        onSuccess: () => {
-          reset();
-          setOpen(false);
-        },
-      }
-    );
-  }
+    }
+  );
+}
 
   return (
 
@@ -80,7 +77,14 @@ export default function ProjectDialog() {
             placeholder="Description"
             className="w-full border rounded-lg p-3"
           />
-
+          <select
+            {...register("status")}
+            className="w-full border rounded-lg p-3"
+          >
+            <option value="Planning">Planning</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
           <select
             {...register("priority")}
             className="w-full border rounded-lg p-3"

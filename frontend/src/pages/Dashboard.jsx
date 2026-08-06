@@ -1,5 +1,4 @@
 import MainLayout from "../layouts/MainLayout";
-
 import { useDashboard } from "../hooks/useDashboard";
 
 import {
@@ -16,34 +15,69 @@ import ActivityFeed from "../components/dashboard/ActivityFeed";
 import QuickActions from "../components/dashboard/QuickActions";
 import MorningSprint from "../components/dashboard/MorningSprint";
 import AIRecommendation from "../components/dashboard/AIRecommendation";
+import TodaysMeetings from "../components/dashboard/TodaysMeetings";
+import RaidAlerts from "../components/dashboard/RaidAlerts";
+import EndOfDaySummary from "../components/dashboard/EndOfDaySummary";
+import ActionItems from "../components/dashboard/ActionItems";
+import AIInsights from "../components/dashboard/AIInsights";
+import NotificationCenter from "../components/dashboard/NotificationCenter";
+import AnalyticsChart from "../components/dashboard/AnalyticsChart";
+import Timeline from "../components/dashboard/Timeline";
+import ExecutiveSummary from "../components/dashboard/ExecutiveSummary";
+import GlobalSearch from "../components/dashboard/GlobalSearch";
 
 export default function Dashboard() {
-
-  const { data, isLoading } = useDashboard();
+  const {
+  data,
+  isLoading,
+  error,
+} = useDashboard();
 
   if (isLoading) {
-    return (
-      <MainLayout>
-        <div className="flex justify-center items-center h-[70vh]">
-          Loading...
-        </div>
-      </MainLayout>
-    );
-  }
 
-  const projects = data?.projects || [];
+  return (
 
-  const planning = projects.filter(
-    (p) => p.status === "Planning"
-  ).length;
+    <MainLayout>
 
-  const progress = projects.filter(
-    (p) => p.status === "In Progress"
-  ).length;
+      <div className="flex items-center justify-center h-[70vh]">
 
-  const completed = projects.filter(
-    (p) => p.status === "Completed"
-  ).length;
+        Loading Dashboard...
+
+      </div>
+
+    </MainLayout>
+
+  );
+
+}
+
+if (error) {
+
+  return (
+
+    <MainLayout>
+
+      <div className="flex items-center justify-center h-[70vh] text-red-600">
+
+        Failed to load dashboard.
+
+      </div>
+
+    </MainLayout>
+
+  );
+
+}
+
+  const projects = data?.projects ?? [];
+
+const totalProjects = data?.total_projects ?? 0;
+
+const planning = data?.planning ?? 0;
+
+const progress = data?.progress ?? 0;
+
+const completed = data?.completed ?? 0;
 
   return (
     <MainLayout>
@@ -53,7 +87,6 @@ export default function Dashboard() {
         {/* Header */}
 
         <div>
-
           <h1 className="text-3xl font-bold">
             Welcome Back 👋
           </h1>
@@ -61,16 +94,19 @@ export default function Dashboard() {
           <p className="text-slate-500 mt-2">
             AI Project Management Dashboard
           </p>
-
         </div>
+        {/* AI Executive Summary */}
+
+         <ExecutiveSummary />
+         <GlobalSearch />
 
         {/* KPI Cards */}
 
-        <div className="grid lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
 
           <StatCard
             title="Projects"
-            value={data?.totalProjects || 0}
+            value={totalProjects}
             icon={FolderKanban}
           />
 
@@ -99,38 +135,64 @@ export default function Dashboard() {
 
         {/* Morning Sprint + AI Recommendation */}
 
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
 
           <MorningSprint />
 
           <AIRecommendation />
 
         </div>
+        <div className="grid grid-cols-1 gap-6">
 
-        {/* Charts */}
+          <AIInsights />
 
-        <div className="grid lg:grid-cols-2 gap-6">
+        </div>
+        <div className="grid grid-cols-1 gap-6">
 
-          <ProjectStatusChart
-            projects={projects}
-          />
+          <AnalyticsChart/>
 
+        </div>
+
+        {/* Project Status + Quick Actions */}
+
+        <div className="grid grid-cols-1 gap-6">
           <QuickActions />
 
         </div>
 
-        {/* Recent Projects */}
+        {/* Today's Meetings + RAID Alerts */}
 
-        <div className="grid lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+          <TodaysMeetings/>
+
+          <RaidAlerts/>
+
+          <NotificationCenter/>
+
+        </div>
+
+        {/* End of Day Summary + Recent Projects */}
+
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+          <EndOfDaySummary />
 
           <RecentProjects
             projects={projects}
           />
 
+        </div>
+
+        {/* Activity Feed */}
+
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+          <Timeline />
+
           <ActivityFeed />
 
         </div>
-
       </div>
 
     </MainLayout>

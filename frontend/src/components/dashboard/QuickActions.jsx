@@ -5,28 +5,43 @@ import {
   Bot,
 } from "lucide-react";
 
-const actions = [
-  {
-    title: "New Project",
-    icon: Plus,
-  },
-  {
-    title: "Schedule Meeting",
-    icon: CalendarPlus,
-  },
-  {
-    title: "Generate Report",
-    icon: FileText,
-  },
-  {
-    title: "Ask AI",
-    icon: Bot,
-  },
-];
+import { useNavigate } from "react-router-dom";
 
 export default function QuickActions() {
+
+  const navigate = useNavigate();
+
+  const actions = [
+
+    {
+      title: "New Project",
+      icon: Plus,
+      action: () => navigate("/projects"),
+    },
+
+    {
+      title: "Schedule Meeting",
+      icon: CalendarPlus,
+      action: () => navigate("/meetings"),
+    },
+
+    {
+      title: "Generate Report",
+      icon: FileText,
+      action: () => navigate("/reports"),
+    },
+
+    {
+      title: "Ask AI",
+      icon: Bot,
+      action: () => navigate("/copilot"),
+    },
+
+  ];
+
   return (
-    <div className="bg-white rounded-2xl shadow p-6">
+
+    <div className="bg-white rounded-xl shadow p-6">
 
       <h2 className="font-semibold text-lg mb-6">
 
@@ -44,6 +59,7 @@ export default function QuickActions() {
 
             <button
               key={item.title}
+              onClick={item.action}
               className="rounded-xl border p-5 hover:bg-blue-50 transition"
             >
 
@@ -67,5 +83,7 @@ export default function QuickActions() {
       </div>
 
     </div>
+
   );
+
 }

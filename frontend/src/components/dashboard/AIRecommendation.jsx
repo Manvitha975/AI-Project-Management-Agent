@@ -1,4 +1,8 @@
+import { useDashboard } from "../../hooks/useDashboard";
+
 export default function AIRecommendation() {
+
+  const { data } = useDashboard();
 
   return (
 
@@ -12,9 +16,7 @@ export default function AIRecommendation() {
 
       <p>
 
-        Today's highest priority is completing the Project Management
-        backend integration. Resolve blocked tasks before scheduling
-        additional meetings.
+        {data?.recommendation || "Loading recommendation..."}
 
       </p>
 

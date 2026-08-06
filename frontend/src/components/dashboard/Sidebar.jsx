@@ -2,17 +2,18 @@ import {
   LayoutDashboard,
   FolderKanban,
   CalendarDays,
+  CheckSquare,
   TriangleAlert,
   FileText,
   Bot,
   Settings,
+  BrainCircuit,
   LogOut,
 } from "lucide-react";
 
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 const menu = [
-
   {
     name: "Dashboard",
     icon: LayoutDashboard,
@@ -29,6 +30,18 @@ const menu = [
     name: "Meetings",
     icon: CalendarDays,
     path: "/meetings",
+  },
+
+  {
+    name: "Meeting Intelligence",
+    icon: BrainCircuit,
+    path: "/meeting-intelligence",
+  },
+
+  {
+    name: "Action Tracker",
+    icon: CheckSquare,
+    path: "/actions",
   },
 
   {
@@ -54,14 +67,23 @@ const menu = [
     icon: Settings,
     path: "/settings",
   },
-
 ];
 
 export default function Sidebar() {
 
+  const navigate = useNavigate();
+
+  function handleLogout() {
+
+    localStorage.removeItem("token");
+
+    navigate("/");
+
+  }
+
   return (
 
-    <aside className="w-72 bg-white border-r flex flex-col">
+    <aside className="w-72 bg-white border-r flex flex-col shadow-sm">
 
       <div className="h-20 flex items-center px-8 border-b">
 
@@ -85,18 +107,17 @@ export default function Sidebar() {
               key={item.name}
               to={item.path}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-4 py-3 transition
-                ${
+                `flex items-center gap-3 rounded-lg px-4 py-3 transition font-medium ${
                   isActive
-                    ? "bg-blue-600 text-white"
-                    : "hover:bg-slate-100"
+                    ? "bg-blue-600 text-white shadow"
+                    : "hover:bg-slate-100 text-slate-700"
                 }`
               }
             >
 
               <Icon size={18} />
 
-              {item.name}
+              <span>{item.name}</span>
 
             </NavLink>
 
@@ -109,7 +130,8 @@ export default function Sidebar() {
       <div className="p-5 border-t">
 
         <button
-          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 hover:bg-red-50"
+          onClick={handleLogout}
+          className="flex w-full items-center gap-3 rounded-lg px-4 py-3 hover:bg-red-50 text-red-600 font-medium transition"
         >
 
           <LogOut size={18} />

@@ -5,6 +5,7 @@ from datetime import datetime
 class ProjectCreate(BaseModel):
     name: str
     description: str
+    status: str = "Planning"
     priority: str = "Medium"
 
 

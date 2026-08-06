@@ -1,66 +1,117 @@
 import { useState } from "react";
-import api from "../services/api";
+import MainLayout from "../layouts/MainLayout";
+import { summarizeMeeting } from "../services/meetingService";
 
 export default function MeetingIntelligence() {
+
   const [notes, setNotes] = useState("");
-  const [result, setResult] = useState(null);
+  const [summary, setSummary] = useState("");
   const [loading, setLoading] = useState(false);
 
-  async function handleGenerate() {
-    if (!notes.trim()) return;
+  const handleGenerate = async () => {
 
-    setLoading(true);
-
-    try {
-      const res = await api.post("/meeting/summarize", {
-        notes,
-      });
-
-      setResult(res.data);
-    } catch (err) {
-      console.error(err);
-      alert("Backend not running.");
+    if (!notes.trim()) {
+      alert("Please paste the meeting transcript.");
+      return;
     }
 
-    setLoading(false);
-  }
+    try {
+
+      setLoading(true);
+
+      const response = await summarizeMeeting(notes);
+
+      setSummary(response.summary);
+
+    } catch (error) {
+
+      console.error(error);
+
+      alert("Unable to generate summary.");
+
+    } finally {
+
+      setLoading(false);
+
+    }
+
+  };
 
   return (
-    <div className="max-w-5xl mx-auto p-8">
 
-      <h1 className="text-3xl font-bold mb-6">
-        AI Meeting Intelligence
-      </h1>
+    <MainLayout>
 
-      <textarea
-        rows={12}
-        value={notes}
-        onChange={(e) => setNotes(e.target.value)}
-        className="w-full border rounded-xl p-4"
-        placeholder="Paste meeting transcript..."
-      />
+      <div className="space-y-6">
 
-      <button
-        onClick={handleGenerate}
-        className="bg-blue-600 text-white px-6 py-3 rounded-xl mt-4"
-      >
-        {loading ? "Generating..." : "Generate Summary"}
-      </button>
+        <h1 className="text-3xl font-bold">
 
-      {result && (
-        <div className="bg-white rounded-xl shadow p-6 mt-8">
+          Meeting Intelligence
 
-          <h2 className="font-bold text-xl mb-4">
-            AI Response
-          </h2>
+        </h1>
 
-          <pre className="whitespace-pre-wrap">
-            {JSON.stringify(result, null, 2)}
-          </pre>
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+
+          <div className="bg-white rounded-xl shadow p-6">
+
+            <h2 className="text-xl font-semibold mb-4">
+
+              Today's Meetings
+
+            </h2>
+
+            <p>09:30 AM - Sprint Planning</p>
+            <p>02:00 PM - Client Review</p>
+            <p>04:30 PM - Architecture Discussion</p>
+
+          </div>
+
+          <div className="bg-white rounded-xl shadow p-6">
+
+            <h2 className="text-xl font-semibold mb-4">
+
+              Meeting Transcript
+
+            </h2>
+
+            <textarea
+              className="w-full h-56 border rounded-lg p-3"
+              placeholder="Paste meeting transcript here..."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+
+            <button
+              onClick={handleGenerate}
+              disabled={loading}
+              className="mt-4 bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
+            >
+              {loading ? "Generating..." : "Generate AI Summary"}
+            </button>
+
+          </div>
 
         </div>
-      )}
 
-    </div>
+        <div className="bg-white rounded-xl shadow p-6">
+
+          <h2 className="text-xl font-semibold mb-4">
+
+            AI Summary
+
+          </h2>
+
+          <p>
+
+            {summary || "No summary generated yet."}
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </MainLayout>
+
   );
+
 }

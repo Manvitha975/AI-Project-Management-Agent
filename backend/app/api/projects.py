@@ -27,11 +27,12 @@ def create_project(
 ):
 
     new_project = Project(
-        name=project.name,
-        description=project.description,
-        priority=project.priority,
-        owner_id=current_user["user_id"],
-    )
+    name=project.name,
+    description=project.description,
+    status=project.status,
+    priority=project.priority,
+    owner_id=current_user["user_id"],
+)
 
     return ProjectRepository.create(db, new_project)
 
